@@ -1,0 +1,4 @@
+/* Reset minimo — sostituito dal design system in src/styles (Fase 3) */
+body {
+  margin: 0;
+}
