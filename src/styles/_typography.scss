@@ -1,1 +1,33 @@
-// Font face e scale tipografiche (Space Grotesk / Inter) — Fase 3
+// =========================================================
+// 4Lee — Tipografia
+// Font caricati via Google Fonts (link in index.html):
+// - "Space Grotesk" → titoli (heading), bold/geometrico
+// - "Inter"          → corpo testo
+// =========================================================
+
+$font-family-heading: "Space Grotesk", system-ui, sans-serif;
+$font-family-base: "Inter", system-ui, sans-serif;
+
+$headings-font-family: $font-family-heading;
+$headings-font-weight: 700;
+$headings-color: $off-white;
+$headings-line-height: 1.1;
+$headings-margin-bottom: $spacer * 3;
+
+// Scala tipografica — titoli grandi e leggibili sopra le foto
+$font-size-base: 1rem; // 16px
+
+$h1-font-size: $font-size-base * 4.5; // 72px
+$h2-font-size: $font-size-base * 3; // 48px
+$h3-font-size: $font-size-base * 2.25; // 36px
+$h4-font-size: $font-size-base * 1.75; // 28px
+$h5-font-size: $font-size-base * 1.375; // 22px
+$h6-font-size: $font-size-base * 1.125; // 18px
+
+$line-height-base: 1.6;
+
+$lead-font-size: $font-size-base * 1.25; // 20px
+$lead-font-weight: 400;
+
+// Letter-spacing extra per i titoli display (es. "4LEE")
+$display-letter-spacing: 0.04em;

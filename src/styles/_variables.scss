@@ -1,1 +1,61 @@
-// Override variabili Bootstrap (palette, spaziature, breakpoints) — Fase 3
+// =========================================================
+// 4Lee — Design tokens
+// Importato in global.scss DOPO "bootstrap/scss/functions"
+// e PRIMA di "bootstrap/scss/variables", così i nostri
+// override sostituiscono i default di Bootstrap.
+// =========================================================
+
+// ---------------------------------------------------------
+// Palette
+// ---------------------------------------------------------
+$black: #0a0a0a; // background primario
+$gold: #c9a84c; // accent primario (oro/amber)
+$off-white: #f0ede6; // testo principale
+$red-accent: #ff3b1f; // accent secondario (rosso/arancio acceso, da foto eventi)
+
+// ---------------------------------------------------------
+// Spacing — grid da 8px
+// ---------------------------------------------------------
+$spacer: 0.5rem; // 8px
+
+$spacers: (
+  0: 0,
+  1: $spacer,
+  // 8px
+  2: $spacer * 2,
+  // 16px
+  3: $spacer * 3,
+  // 24px
+  4: $spacer * 4,
+  // 32px
+  5: $spacer * 6,
+  // 48px
+  6: $spacer * 8,
+  // 64px
+  7: $spacer * 10,
+  // 80px
+  8: $spacer * 12 // 96px,,
+);
+
+// ---------------------------------------------------------
+// Override variabili Bootstrap
+// ---------------------------------------------------------
+$body-bg: $black;
+$body-color: $off-white;
+
+$primary: $gold;
+$secondary: $red-accent;
+$dark: $black;
+$light: $off-white;
+
+$link-color: $gold;
+$link-hover-color: $red-accent;
+$link-decoration: none;
+
+// Stile editoriale: bordi netti, nessun arrotondamento
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$border-color: rgba($off-white, 0.15);
+
+$min-contrast-ratio: 2.5; // testo chiaro su sfondo nero, contrasti ridotti per estetica dark

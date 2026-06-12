@@ -1,3 +1,133 @@
-// Stili globali del sito — Fase 3
-// Qui verranno importati _variables.scss, _typography.scss e bootstrap/scss/bootstrap
+// =========================================================
+// 4Lee — Stili globali
+// =========================================================
 
+// 1. Funzioni Bootstrap (servono per i nostri override)
+@import "bootstrap/scss/functions";
+
+// 2. Design tokens 4Lee (palette, spacing, tipografia)
+@import "./variables";
+@import "./typography";
+
+// 3. Variabili, mixins e utilities di Bootstrap (usano i nostri override)
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// 4. Layout e componenti Bootstrap usati nel progetto
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+
+// 5. Genera le classi utility (spacing 8pt, flex, text, ecc.)
+@import "bootstrap/scss/utilities/api";
+
+// =========================================================
+// Stili base
+// =========================================================
+body {
+  font-family: $font-family-base;
+  background-color: $black;
+  color: $off-white;
+}
+
+a {
+  transition: color 0.2s ease-in-out;
+}
+
+// =========================================================
+// Overlay utilities — usate da SectionBackground
+// L'opacità è impostata via custom property --overlay-opacity
+// =========================================================
+.overlay-dark {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, var(--overlay-opacity, 0.5));
+  pointer-events: none;
+}
+
+.overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, var(--overlay-opacity, 0.75)) 100%
+  );
+  pointer-events: none;
+}
+
+// =========================================================
+// Sezioni full-bleed con immagine di sfondo
+// =========================================================
+.section-photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.section-photo__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+// =========================================================
+// Logo / titolo principale "4LEE"
+// =========================================================
+.brand-title {
+  font-family: $font-family-heading;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 14vw, 9rem);
+  line-height: 1;
+  letter-spacing: $display-letter-spacing;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+// =========================================================
+// Riquadro fotografico in primo piano — FeaturedImageBlock
+// "foto dentro la foto": bordo netto, ombra leggera
+// =========================================================
+.featured-image-block {
+  position: relative;
+  z-index: 2;
+  border: 1px solid rgba($off-white, 0.15);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &--left {
+    margin-right: auto;
+  }
+
+  &--right {
+    margin-left: auto;
+  }
+
+  &--center {
+    margin-inline: auto;
+  }
+}
